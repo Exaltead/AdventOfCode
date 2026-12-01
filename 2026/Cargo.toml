@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["aoc_lib", "day*"] # globs work
+
+[workspace.dependencies]
+aoc_lib = { path = "aoc_lib" }
+#itertools = "0.13"                 # pin shared third-party deps once
+
+# AoC tip: make debug builds fast enough to actually run solutions
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3

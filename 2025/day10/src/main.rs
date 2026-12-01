@@ -1,6 +1,10 @@
 use regex::Regex;
 use std::fs;
 
+use crate::vector::Vector;
+
+mod vector;
+
 #[derive(Clone, Debug)]
 struct Machine {
     target: String,
@@ -8,6 +12,7 @@ struct Machine {
     buttons: Vec<Vec<usize>>,
     voltages: Vec<i64>,
 }
+
 
 impl Machine {
     fn press(&self, button: usize) -> Machine {
@@ -145,6 +150,10 @@ fn solve_voltage_v2(machine: &Machine, voltages: &[i64], counter: u64) -> Option
         }
     }
     return options.iter().copied().min();
+}
+
+fn solve_voltage_v3(vectors: &[Vector], target: &Vector) -> u64 {
+    let get_best_towards = vectors.iter().map(|f| f.dot_product(target))
 }
 
 fn part2_solve(machines: &[Machine]) -> u64 {
