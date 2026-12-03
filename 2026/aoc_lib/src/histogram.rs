@@ -1,9 +1,4 @@
-use core::fmt;
-use std::{
-    collections::HashMap,
-    hash::Hash,
-    ops::{Index, IndexMut},
-};
+use std::{collections::HashMap, hash::Hash, ops::Index};
 #[derive(Debug)]
 pub struct Histogram<'a, T>
 where
