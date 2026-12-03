@@ -1,5 +1,10 @@
-use std::{collections::HashMap, hash::Hash};
-
+use core::fmt;
+use std::{
+    collections::HashMap,
+    hash::Hash,
+    ops::{Index, IndexMut},
+};
+#[derive(Debug)]
 pub struct Histogram<'a, T>
 where
     T: Eq,
@@ -7,7 +12,7 @@ where
 {
     hashmap: HashMap<&'a T, u64>,
 }
-impl<T: std::cmp::Eq + std::hash::Hash> Histogram<'_, T> {
+impl<'a, T: std::cmp::Eq + std::hash::Hash> Histogram<'_, T> {
     pub fn from(values: &[T]) -> Histogram<'_, T> {
         let map = values.iter().fold(HashMap::new(), |mut hist, cur| {
             match hist.get(cur) {
@@ -28,6 +33,11 @@ impl<T: std::cmp::Eq + std::hash::Hash> Histogram<'_, T> {
             end_index: copy.len(),
             histogram: copy,
             index: 0,
+        }
+    }
+    pub fn clear_at(&mut self, index: &T) {
+        if let Some(count) = self.hashmap.get_mut(index) {
+            *count = 0;
         }
     }
 }
@@ -62,7 +72,26 @@ impl<'a, T> DoubleEndedIterator for HistogramIterator<'a, T> {
     }
 }
 
-pub fn create_histogram<T>(input: &[T]) -> HashMap<&T, u64>
+impl<'a, T: std::cmp::Eq + std::hash::Hash> Index<T> for Histogram<'a, T> {
+    type Output = u64;
+
+    fn index(&self, index: T) -> &Self::Output {
+        return match self.hashmap.get(&index) {
+            Some(val) => val,
+            None => &0,
+        };
+        //return &'a self.hashmap.get(&index).map(|f|*f);
+    }
+}
+
+/*impl <'a, T: std::cmp::Eq + std::hash::Hash> IndexMut<T> for Histogram<'a, T> {
+    //type Idx = T
+    fn index_mut(&mut self, index: T) -> &mut Self::Output {
+        return &mut self.hashmap.get_mut(&index).unwrap();
+    }
+}*/
+
+/*pub fn create_histogram<T>(input: &[T]) -> HashMap<&T, u64>
 where
     T: Eq,
     T: Hash,
@@ -75,4 +104,4 @@ where
 
         hist
     })
-}
+}*/
