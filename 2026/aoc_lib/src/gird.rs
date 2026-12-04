@@ -28,12 +28,16 @@ impl Grid {
         }
     }
 
-    pub fn init(width: usize, height: usize, initial_value: char) -> Grid{
+    pub fn init(width: usize, height: usize, initial_value: char) -> Grid {
         let grid = vec![vec![initial_value; width]; height];
-        Grid { width, height, grid }
+        Grid {
+            width,
+            height,
+            grid,
+        }
     }
 
-    fn from(items: Vec<Vec<char>>) -> Grid {
+    pub fn from(items: Vec<Vec<char>>) -> Grid {
         Grid {
             width: items[0].len(),
             height: items.len(),
