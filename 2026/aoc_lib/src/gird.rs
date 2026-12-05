@@ -1,7 +1,7 @@
 use core::fmt;
 use std::{
     fs,
-    ops::{Add, Index, IndexMut},
+    ops::{Index, IndexMut},
 };
 
 use crate::vector::Vector2d;
@@ -179,17 +179,6 @@ impl GridPosition {
         Vector2d::from(self.x, self.y)
     }
 }
-
-/*impl Add<Vector2d> for GridPosition {
-    type Output = (usize, usize);
-
-    fn add(self, rhs: Vector2d) -> Self::Output {
-        let pos_x = i64::try_from(self.x).unwrap() + rhs.x;
-        let pos_y = i64::try_from(self.y).unwrap() + rhs.y;
-
-        (pos_x.try_into().unwrap(), pos_y.try_into().unwrap())
-    }
-}*/
 
 impl IntoIterator for Grid {
     type IntoIter = GridIntoIterator;

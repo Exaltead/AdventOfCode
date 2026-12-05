@@ -46,21 +46,9 @@ fn part2(grid: &Grid) -> i64 {
             }
             let dir_vector = c2.vector() - c1.vector();
 
-            let sq_vec = if dir_vector.y == 0 || dir_vector.x == 0 {
-                Vector2d {
-                    x: dir_vector.y.abs(),
-                    y: dir_vector.x.abs(),
-                }
-            } else if dir_vector.x < 0 {
-                Vector2d {
-                    x: dir_vector.y,
-                    y: -dir_vector.x,
-                }
-            } else {
-                Vector2d {
-                    x: -dir_vector.y,
-                    y: dir_vector.x,
-                }
+            let sq_vec = Vector2d {
+                x: -dir_vector.y,
+                y: dir_vector.x,
             };
 
             let c3 = c1.vector() + sq_vec;
