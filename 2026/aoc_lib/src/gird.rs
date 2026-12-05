@@ -1,8 +1,10 @@
 use core::fmt;
 use std::{
     fs,
-    ops::{Index, IndexMut},
+    ops::{Add, Index, IndexMut},
 };
+
+use crate::vector::Vector2d;
 
 #[derive(Clone)]
 pub struct Grid {
@@ -103,6 +105,10 @@ impl Grid {
             y: 0,
         };
     }
+
+    pub fn inbounds(&self, pos: (usize, usize)) -> bool {
+        pos.0 < self.width && pos.1 < self.height
+    }
 }
 
 pub struct GridIterator<'a> {
@@ -161,12 +167,29 @@ impl Iterator for GridIntoIterator {
     }
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone, Copy)]
 pub struct GridPosition {
     pub value: char,
     pub x: usize,
     pub y: usize,
 }
+
+impl GridPosition {
+    pub fn vector(&self) -> Vector2d {
+        Vector2d::from(self.x, self.y)
+    }
+}
+
+/*impl Add<Vector2d> for GridPosition {
+    type Output = (usize, usize);
+
+    fn add(self, rhs: Vector2d) -> Self::Output {
+        let pos_x = i64::try_from(self.x).unwrap() + rhs.x;
+        let pos_y = i64::try_from(self.y).unwrap() + rhs.y;
+
+        (pos_x.try_into().unwrap(), pos_y.try_into().unwrap())
+    }
+}*/
 
 impl IntoIterator for Grid {
     type IntoIter = GridIntoIterator;
