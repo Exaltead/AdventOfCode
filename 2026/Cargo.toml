@@ -4,6 +4,7 @@ members = ["aoc_lib", "day*"] # globs work
 
 [workspace.dependencies]
 aoc_lib = { path = "aoc_lib" }
+regex = "1.13.2"
 #itertools = "0.13"                 # pin shared third-party deps once
 
 # AoC tip: make debug builds fast enough to actually run solutions
